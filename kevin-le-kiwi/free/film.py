@@ -399,7 +399,9 @@ def p09(cv, c):
     t = c.t
     reopen = ramp(t, 5.1, 5.9)
     warm = ramp(t, 5.3, 7.0)
-    Lk = light_mix(COLD_DARK, NIGHT_WARM, warm * 0.85)
+    doubt = Light(amb=0.24, ambcol=(0.55, 0.68, 1.0), key=0.38, keycol=Light.COLD, keydir=(0.5, -0.6), led=0.05,
+                  ledcol=hexrgb("#8a7a5a"))
+    Lk = light_mix(doubt, NIGHT_WARM, warm * 0.85)
     if 2.4 <= t < 3.6:   # le post-it dans un rai de lumière
         u = t - 2.4
         cv.clear(C("#000000"))
