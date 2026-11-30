@@ -1,16 +1,14 @@
-// 16. « Lien en *bio* » + « Avant mardi 20h » — il pointe vers le haut, logo CFS au centre, mention légale.
+// 16. « Lien en *bio* » + « Avant mardi 20h » — il pointe vers le haut, logo CFS au centre.
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {pop, progress} from '../anim';
+import {pop} from '../anim';
 import {Stage} from '../components/Defs';
 import {KineticText} from '../components/KineticText';
 import {Logo, Sfx, Sparkles} from '../components/Objects';
 import {mixPose, POINT_UP, STAND, StickFigure} from '../components/StickFigure';
-import {FONT_SANS} from '../theme';
 import {SceneLayout, SceneProps} from './SceneLayout';
 
 export const SUBTITLE = 'Avant mardi 20h';
-export const DISCLAIMER = 'Histoire illustrative. Résultats non garantis.';
 
 export const Scene16Bio: React.FC<SceneProps> = ({text}) => {
   const f = useCurrentFrame();
@@ -27,9 +25,6 @@ export const Scene16Bio: React.FC<SceneProps> = ({text}) => {
         <Sparkles frame={f} points={[[300, 800, 14, 0], [780, 760, 12, 1.6], [820, 1060, 15, 3.0], [270, 1080, 10, 4.2], [540, 690, 11, 5.1]]} opacity={logo} />
         <line x1={60} y1={1620} x2={1020} y2={1620} stroke="#3A3A3A" strokeWidth={3} />
         <StickFigure x={540} ground={1620} scale={1.15} pose={pose} lift={bob > 0 ? bob : 0} />
-        <text x={510} y={1745} textAnchor="middle" fontFamily={FONT_SANS} fontWeight={600} fontSize={25} fill="#7A7A7A" opacity={progress(f, 10, 10)}>
-          {DISCLAIMER}
-        </text>
       </Stage>
       <Logo cx={540} cy={900} width={360} scale={logo} glow={1.3 * pulse} />
       <KineticText text={SUBTITLE} top={410} fontSize={60} delay={14} color="#E6E6E6" />
