@@ -7,8 +7,12 @@
     "02-prix": "Une montre en or à dix mille euros. Dix mille. Rien que ça.",
     "03-rien": "Mais lui, il n'avait rien. Trois euros douze sur son compte.",
     "04-reparti": "Alors, tête baissée, il est reparti.",
-    "05-cfs": "Et puis un jour, presque par hasard, il a découvert la C.F.S.",
+    "04b-essaye": "Il a tout essayé : dropshipping, trading, freelance…",
+    "04c-echec": "Mais rien ne marchait. Échec, après échec.",
+    "05-cfs": "Et puis… BAM ! Il a découvert la C.F.S.",
     "06-mrr": "Là-bas, il a appris le M.R.R., simplement, étape par étape.",
+    "06b-perdu": "Au début, il ne comprenait rien. Mais vraiment rien.",
+    "06c-reessaye": "Alors il a réessayé. Encore. Et encore.",
     "07-droits": "Des produits qu'il a le droit de revendre, et il garde tout le bénéfice.",
     "08-poste": "Alors il a posté. Chaque jour. Pendant quatre-vingt-dix jours.",
     "09-matin": "Et puis, un beau matin…",
@@ -18,6 +22,8 @@
     "13-change": "La C.F.S. change : fini Skool, place à notre propre site.",
     "14-site": "Nouveau site, nouvelles fonctionnalités, tout change.",
     "15-prix": "Vingt-neuf quatre-vingt-dix-neuf. Puis quarante-quatre quatre-vingt-dix-neuf.",
+    "15b-toi": "Et toi, qu'est-ce que tu attends ? Pourquoi attendre encore ?",
+    "15c-opportunite": "L'opportunité est juste devant toi… pour moins de trente euros.",
     "16-bio": "Le lien est en bio. Fonce, c'est avant mardi, vingt heures !"
   }
 }

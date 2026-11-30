@@ -10,6 +10,12 @@ import {Scene01Dream} from './scenes/Scene01Dream';
 import {Scene02Price} from './scenes/Scene02Price';
 import {Scene03Empty} from './scenes/Scene03Empty';
 import {Scene04Leave} from './scenes/Scene04Leave';
+import {Scene04bTried} from './scenes/Scene04bTried';
+import {Scene04cFail} from './scenes/Scene04cFail';
+import {Scene06bLost} from './scenes/Scene06bLost';
+import {Scene06cRetry} from './scenes/Scene06cRetry';
+import {Scene15bWait} from './scenes/Scene15bWait';
+import {Scene15cOpportunity} from './scenes/Scene15cOpportunity';
 import {Scene05Discover} from './scenes/Scene05Discover';
 import {Scene06Learn} from './scenes/Scene06Learn';
 import {Scene07Rights} from './scenes/Scene07Rights';
@@ -31,9 +37,13 @@ export const SCENES: SceneDef[] = [
   {id: '02-prix', seconds: 3, text: 'Une montre à *10 000 €*', Component: Scene02Price},
   {id: '03-rien', seconds: 3, text: "Mais il n'avait *rien*", Component: Scene03Empty},
   {id: '04-reparti', seconds: 2, text: 'Alors il est *reparti*', Component: Scene04Leave},
+  {id: '04b-essaye', seconds: 3, text: 'Il a tout *essayé*', Component: Scene04bTried},
+  {id: '04c-echec', seconds: 2.5, text: 'Rien ne *marchait*', Component: Scene04cFail},
   // PARTIE 2 – LE DÉCLIC
   {id: '05-cfs', seconds: 3, text: 'Puis il a découvert la *CFS*', Component: Scene05Discover},
   {id: '06-mrr', seconds: 3, text: 'Il a appris le *MRR*', Component: Scene06Learn},
+  {id: '06b-perdu', seconds: 2.5, text: 'Au début, il ne *comprenait* rien', Component: Scene06bLost},
+  {id: '06c-reessaye', seconds: 2.5, text: 'Alors il a *réessayé*', Component: Scene06cRetry},
   {id: '07-droits', seconds: 3, text: "Des produits qu'il a le *droit* de revendre", Component: Scene07Rights},
   {id: '08-poste', seconds: 3, text: 'Il a posté. Chaque. *Jour.*', Component: Scene08Post},
   // PARTIE 3 – LE RÉSULTAT
@@ -45,6 +55,8 @@ export const SCENES: SceneDef[] = [
   {id: '13-change', seconds: 3, text: 'La CFS *change*', Component: Scene13Change},
   {id: '14-site', seconds: 2.5, text: 'Nouveau *site.* Nouvelles fonctionnalités.', Component: Scene14NewSite},
   {id: '15-prix', seconds: 3, text: "Aujourd'hui : *29,99 €*", Component: Scene15Price},
+  {id: '15b-toi', seconds: 3, text: 'Et toi, pourquoi *attendre* ?', Component: Scene15bWait},
+  {id: '15c-opportunite', seconds: 3, text: "L'opportunité est *juste devant toi*", Component: Scene15cOpportunity},
   {id: '16-bio', seconds: 3.5, text: 'Lien en *bio*', Component: Scene16Bio},
 ];
 

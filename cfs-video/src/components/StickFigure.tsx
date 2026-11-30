@@ -18,6 +18,11 @@ export const JOY: Pose = {lean: 0, head: 0, lSh: -152, lEl: 14, rSh: 152, rEl: -
 export const POCKETS: Pose = {lean: 0, head: 6, lSh: -38, lEl: -50, rSh: 38, rEl: 50, lHip: -10, lKn: 0, rHip: 10, rKn: 0};
 export const POINT_UP: Pose = {lean: -4, head: -14, lSh: -20, lEl: 10, rSh: 168, rEl: 4, lHip: -10, lKn: 0, rHip: 10, rKn: 0};
 
+export const SCRATCH: Pose = {lean: -4, head: 8, lSh: -16, lEl: 8, rSh: 140, rEl: 52, lHip: -9, lKn: 0, rHip: 9, rKn: 0};
+export const DESPAIR: Pose = {lean: 0, head: 0, lSh: -140, lEl: -52, rSh: 140, rEl: 52, lHip: -12, lKn: 0, rHip: 12, rKn: 0};
+export const FIST: Pose = {lean: 4, head: -10, lSh: -18, lEl: 10, rSh: 160, rEl: -32, lHip: -12, lKn: 0, rHip: 12, rKn: 0};
+export const POINT_VIEWER: Pose = {lean: 0, head: 0, lSh: -16, lEl: 8, rSh: 72, rEl: -18, lHip: -10, lKn: 0, rHip: 10, rKn: 0};
+
 export const mixPose = (a: Pose, b: Pose, t: number): Pose => {
   const o = {} as Pose;
   (Object.keys(a) as (keyof Pose)[]).forEach((k) => (o[k] = a[k] + (b[k] - a[k]) * t));
