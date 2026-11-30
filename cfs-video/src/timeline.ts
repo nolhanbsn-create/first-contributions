@@ -59,7 +59,7 @@ export const SCENES: SceneDef[] = [
   {id: '12-fait', seconds: 3.5, text: "Cette fois, il l'a *fait*", Component: Scene12Success},
   // PARTIE 4 – L'OFFRE
   {id: '13-change', seconds: 3, text: 'La CFS *change*', Component: Scene13Change},
-  {id: '14-site', seconds: 2.5, text: 'Nouveau *site.* Nouvelles fonctionnalités.', Component: Scene14NewSite},
+  {id: '14-site', seconds: 2.2, text: 'Nouveau *site.* Nouvelles fonctionnalités.', Component: Scene14NewSite},
   {id: '15-prix', seconds: 3.5, text: "Aujourd'hui : *29,99 €*", Component: Scene15Price},
   {id: '15b-toi', seconds: 3, text: 'Et toi, pourquoi *attendre* ?', Component: Scene15bWait},
   {id: '15c-opportunite', seconds: 3, text: "L'opportunité est *juste devant toi*", Component: Scene15cOpportunity},
