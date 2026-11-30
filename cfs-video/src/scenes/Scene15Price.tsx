@@ -8,7 +8,7 @@ import {C, FONT_SANS} from '../theme';
 import {SceneLayout, SceneProps} from './SceneLayout';
 
 const STRIKE = 26, DROP = 38, LAND = 48, INFO = 54;
-export const NEW_PRICE = '49,99 €';
+export const NEW_PRICE = '44,99 €';
 const COUNTDOWN_START = 2 * 86400 + 4 * 3600 + 12 * 60 + 36; // 2 j 04:12:36
 const pad = (n: number) => String(n).padStart(2, '0');
 

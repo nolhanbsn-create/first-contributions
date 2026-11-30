@@ -22,13 +22,10 @@ npm run render    # rendu final → out/cfs-mrr-tiktok.mp4
 - Couleurs / zone de sécurité : `src/theme.ts`.
 
 ## Voix off
-- Textes lus : `voice/lines.json` (écris nombres et sigles comme ils se prononcent, ex. « C F S », « 20 heures »).
-- Moteur : [Piper](https://github.com/rhasspy/piper), hors-ligne. Installation (une fois) :
-  ```bash
-  python3 -m venv .venv && .venv/bin/pip install piper-tts
-  cd voice && for v in siwis tom; do for e in onnx onnx.json; do
-    curl -LO https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/$v/medium/fr_FR-$v-medium.$e; done; done
-  ```
-- Voix utilisée : `fr_FR-siwis-medium` (féminine). Pour une voix masculine, mets `"voice": "fr_FR-tom-medium"` dans `voice/lines.json`, puis `npm run voice` et `npm run render`.
-- Une phrase trop longue pour sa scène est accélérée automatiquement.
+- Textes lus : `voice/lines.json`. Ils peuvent être plus longs que les textes affichés. Écris les nombres et sigles comme ils se prononcent (« C.F.S. », « vingt-neuf quatre-vingt-dix-neuf »).
+- Voix : `fr-FR-VivienneMultilingualNeural` (voix neuronale Microsoft Edge, féminine). Autres voix FR : `fr-FR-DeniseNeural`, `fr-FR-EloiseNeural` (femmes), `fr-FR-RemyMultilingualNeural`, `fr-FR-HenriNeural` (hommes).
+- Installation (une fois) : `python3 -m venv .venv && .venv/bin/pip install edge-tts` (accès internet à `speech.platform.bing.com` requis).
+- `npm run voice` ajuste la vitesse de chaque phrase (+5 % à +45 %) pour remplir sa scène, et raccourcit les pauses internes : la narration est continue.
+  Le script signale « ⚠ blanc » (ajoute du texte) ou « ⚠ TROP LONG » (raccourcis).
 - Volumes : `VOICE_VOLUME` dans `src/Video.tsx`, `SFX_VOLUME` dans `src/components/Objects.tsx`.
+- Service non officiel et sans garantie : s'il cesse de fonctionner, les fichiers déjà générés (`public/voice/*.wav`) restent utilisables.

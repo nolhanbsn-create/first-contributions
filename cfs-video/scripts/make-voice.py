@@ -1,48 +1,53 @@
-"""Génère la voix off (Piper, hors-ligne) : public/voice/<scene-id>.wav
-Usage : .venv/bin/python scripts/make-voice.py
-- Textes : voice/lines.json   - Modèles : voice/*.onnx (+ .onnx.json)
-- Chaque phrase est accélérée si besoin pour tenir dans la durée de sa scène.
+"""Génère la voix off (voix neuronale Microsoft Edge) : public/voice/<scene-id>.wav
+Usage : npm run voice      (textes : voice/lines.json)
+Chaque phrase est accélérée/ralentie pour remplir sa scène, et les pauses internes sont raccourcies
+(~0,12 s) : narration continue, sans blanc.
 """
-import json, re, subprocess, tempfile, wave, io
+import asyncio, json, os, re, ssl, subprocess, tempfile, wave
 from pathlib import Path
-from piper import PiperVoice, SynthesisConfig
+import edge_tts
+import edge_tts.communicate as _comm
+
+# Derrière un proxy HTTPS (ex. environnement cloud) : on le passe à edge-tts et on fait confiance à son certificat.
+PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
+if os.environ.get("SSL_CERT_FILE"):
+    _comm.SSL_CTX = ssl.create_default_context(cafile=os.environ["SSL_CERT_FILE"])
 
 ROOT = Path(__file__).resolve().parent.parent
 cfg = json.loads((ROOT / "voice/lines.json").read_text())
-# durées des scènes lues depuis src/timeline.ts
 tl = (ROOT / "src/timeline.ts").read_text()
 durations = {m[0]: float(m[1]) for m in re.findall(r"id: '([^']+)', seconds: ([\d.]+)", tl)}
-
-voice = PiperVoice.load(str(ROOT / "voice" / f"{cfg['voice']}.onnx"))
 out_dir = ROOT / "public/voice"
 out_dir.mkdir(parents=True, exist_ok=True)
-START, TAIL = 0.10, 0.20  # la voix démarre 0,1 s après la coupe, et finit 0,2 s avant la suivante
 
-def synth(text, length_scale):
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as w:
-        voice.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=length_scale, noise_scale=0.6, noise_w_scale=0.7))
+START, TAIL = 0.05, 0.10          # démarre 0,05 s après la coupe, finit 0,1 s avant la suivante
+MIN_RATE, MAX_RATE = 5, 45        # vitesse autorisée : +5 % à +45 %
+
+async def synth(text, rate, dst):
     with tempfile.TemporaryDirectory() as td:
-        src, dst = Path(td) / "in.wav", Path(td) / "out.wav"
-        src.write_bytes(buf.getvalue())
-        # coupe les silences au début/à la fin, compresse légèrement, normalise le volume
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(src),
-                        "-af", "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-1.5",
+        mp3 = Path(td) / "v.mp3"
+        await edge_tts.Communicate(text, cfg["voice"], rate=f"+{rate}%", pitch=cfg.get("pitch", "+0Hz"), proxy=PROXY).save(str(mp3))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-af",
+                        "silenceremove=start_periods=1:start_threshold=-50dB:stop_periods=-1:stop_duration=0.15:stop_silence=0.12:stop_threshold=-42dB,"
+                        "areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
+                        "acompressor=threshold=-20dB:ratio=2.5:attack=5:release=60,loudnorm=I=-14:TP=-1.5",
                         "-ar", "44100", "-ac", "1", str(dst)], check=True)
-        data = dst.read_bytes()
-    with wave.open(io.BytesIO(data)) as w:
-        dur = w.getnframes() / w.getframerate()
-    return data, dur
+    with wave.open(str(dst)) as w:
+        return w.getnframes() / w.getframerate()
 
-for sid, text in cfg["lines"].items():
-    budget = durations[sid] - START - TAIL
-    ls = 1.0
-    data, dur = synth(text, ls)
-    for _ in range(4):
-        if dur <= budget:
-            break
-        ls = max(0.7, ls * budget / dur * 0.97)
-        data, dur = synth(text, ls)
-    (out_dir / f"{sid}.wav").write_bytes(data)
-    flag = "" if dur <= budget else "  ⚠ TROP LONG"
-    print(f"{sid:12s} {dur:4.2f}s / {budget:4.2f}s  (vitesse x{1/ls:.2f}){flag}  « {text} »")
+async def main():
+    for sid, text in cfg["lines"].items():
+        target = durations[sid] - START - TAIL
+        dst = out_dir / f"{sid}.wav"
+        rate = 15
+        dur = await synth(text, rate, dst)
+        for _ in range(3):
+            if target - 0.25 <= dur <= target:
+                break
+            base = dur * (1 + rate / 100)             # durée estimée à vitesse normale
+            rate = round(min(MAX_RATE, max(MIN_RATE, (base / (target - 0.08) - 1) * 100)))
+            dur = await synth(text, rate, dst)
+        note = "  ⚠ TROP LONG : raccourcis le texte" if dur > target else ("  ⚠ blanc : ajoute du texte" if dur < target - 0.5 else "")
+        print(f"{sid:11s} {dur:4.2f}s / {target:4.2f}s  vitesse +{rate}%{note}")
+
+asyncio.run(main())
