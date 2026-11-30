@@ -42,9 +42,9 @@ export const SCENES: SceneDef[] = [
   // PARTIE 2 – LE DÉCLIC
   {id: '05-cfs', seconds: 3, text: 'Puis il a découvert la *CFS*', Component: Scene05Discover},
   {id: '06-mrr', seconds: 3, text: 'Il a appris le *MRR*', Component: Scene06Learn},
+  {id: '07-droits', seconds: 3, text: "Des produits qu'il a le *droit* de revendre", Component: Scene07Rights},
   {id: '06b-perdu', seconds: 2.5, text: 'Au début, il ne *comprenait* rien', Component: Scene06bLost},
   {id: '06c-reessaye', seconds: 2.5, text: 'Alors il a *réessayé*', Component: Scene06cRetry},
-  {id: '07-droits', seconds: 3, text: "Des produits qu'il a le *droit* de revendre", Component: Scene07Rights},
   {id: '08-poste', seconds: 3, text: 'Il a posté. Chaque. *Jour.*', Component: Scene08Post},
   // PARTIE 3 – LE RÉSULTAT
   {id: '09-matin', seconds: 1.5, text: 'Et un matin…', Component: Scene09Morning},
