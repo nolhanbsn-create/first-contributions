@@ -14,6 +14,8 @@ import {Scene04bTried} from './scenes/Scene04bTried';
 import {Scene04cFail} from './scenes/Scene04cFail';
 import {Scene06bLost} from './scenes/Scene06bLost';
 import {Scene06bbModules} from './scenes/Scene06bbModules';
+import {Scene06dVideos} from './scenes/Scene06dVideos';
+import {Scene06eDms} from './scenes/Scene06eDms';
 import {Scene06cRetry} from './scenes/Scene06cRetry';
 import {Scene15bWait} from './scenes/Scene15bWait';
 import {Scene15cOpportunity} from './scenes/Scene15cOpportunity';
@@ -47,6 +49,8 @@ export const SCENES: SceneDef[] = [
   {id: '06b-perdu', seconds: 2.5, text: 'Au début, il ne *comprenait* rien', Component: Scene06bLost},
   {id: '06bb-modules', seconds: 3, text: 'Puis il a suivi *tous les modules*', Component: Scene06bbModules},
   {id: '06c-reessaye', seconds: 2.5, text: 'Alors il a *réessayé*', Component: Scene06cRetry},
+  {id: '06d-videos', seconds: 3.5, text: 'Face cam ou *faceless*', Component: Scene06dVideos},
+  {id: '06e-dm', seconds: 3, text: 'Il a envoyé des *DM*', Component: Scene06eDms},
   {id: '08-poste', seconds: 3, text: 'Il a posté. Chaque. *Jour.*', Component: Scene08Post},
   // PARTIE 3 – LE RÉSULTAT
   {id: '09-matin', seconds: 1.5, text: 'Et un matin…', Component: Scene09Morning},
