@@ -13,6 +13,7 @@ import {Scene04Leave} from './scenes/Scene04Leave';
 import {Scene04bTried} from './scenes/Scene04bTried';
 import {Scene04cFail} from './scenes/Scene04cFail';
 import {Scene06bLost} from './scenes/Scene06bLost';
+import {Scene06bbModules} from './scenes/Scene06bbModules';
 import {Scene06cRetry} from './scenes/Scene06cRetry';
 import {Scene15bWait} from './scenes/Scene15bWait';
 import {Scene15cOpportunity} from './scenes/Scene15cOpportunity';
@@ -44,6 +45,7 @@ export const SCENES: SceneDef[] = [
   {id: '06-mrr', seconds: 3, text: 'Il a appris le *MRR*', Component: Scene06Learn},
   {id: '07-droits', seconds: 3, text: "Des produits qu'il a le *droit* de revendre", Component: Scene07Rights},
   {id: '06b-perdu', seconds: 2.5, text: 'Au début, il ne *comprenait* rien', Component: Scene06bLost},
+  {id: '06bb-modules', seconds: 3, text: 'Puis il a suivi *tous les modules*', Component: Scene06bbModules},
   {id: '06c-reessaye', seconds: 2.5, text: 'Alors il a *réessayé*', Component: Scene06cRetry},
   {id: '08-poste', seconds: 3, text: 'Il a posté. Chaque. *Jour.*', Component: Scene08Post},
   // PARTIE 3 – LE RÉSULTAT
