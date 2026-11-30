@@ -1,4 +1,4 @@
-// 15. « Aujourd'hui : *29,99 €* » — prix jaune, barré en rouge, « 45 € » tombe dessus, date + compte à rebours.
+// 15. « Aujourd'hui : *29,99 €* » — prix jaune, barré en rouge, le nouveau prix tombe dessus, date + compte à rebours.
 import React from 'react';
 import {Easing, interpolate, useCurrentFrame} from 'remotion';
 import {easeOut, pop, progress, shake} from '../anim';
@@ -8,6 +8,7 @@ import {C, FONT_SANS} from '../theme';
 import {SceneLayout, SceneProps} from './SceneLayout';
 
 const STRIKE = 26, DROP = 38, LAND = 48, INFO = 54;
+export const NEW_PRICE = '49,99 €';
 const COUNTDOWN_START = 2 * 86400 + 4 * 3600 + 12 * 60 + 36; // 2 j 04:12:36
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -40,11 +41,11 @@ export const Scene15Price: React.FC<SceneProps> = ({text}) => {
               <line x1={-380} y1={30} x2={-380 + 760 * strike} y2={30 - 60 * strike} stroke={C.red} strokeWidth={18} strokeLinecap="round" style={{filter: `drop-shadow(0 0 10px ${C.red})`}} />
             )}
           </g>
-          {/* nouveau prix 45 € qui tombe */}
+          {/* nouveau prix qui tombe */}
           {f >= DROP && (
-            <g transform={`translate(520 ${-200 + (1110 + 200) * fall}) scale(${1 + 0.18 * squash} ${1 - 0.2 * squash})`}>
-              <text x={0} y={0} textAnchor="middle" fontFamily={FONT_SANS} fontWeight={900} fontSize={230} fill="#FFFFFF" filter="url(#glowSoft)">
-                45 €
+            <g transform={`translate(520 ${560 + (1110 - 560) * fall}) scale(${1 + 0.18 * squash} ${1 - 0.2 * squash})`} opacity={Math.min(1, fall * 4)}>
+              <text x={0} y={0} textAnchor="middle" fontFamily={FONT_SANS} fontWeight={900} fontSize={160} fill="#FFFFFF" filter="url(#glowSoft)">
+                {NEW_PRICE}
               </text>
             </g>
           )}
@@ -52,8 +53,8 @@ export const Scene15Price: React.FC<SceneProps> = ({text}) => {
             <g opacity={1 - progress(f, LAND, 14)} stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round">
               {[-1, 1].map((dir) => [0, 1, 2].map((i) => {
                 const t = progress(f, LAND, 14);
-                const x = 520 + dir * (250 + t * 90 + i * 10);
-                const y = 1110 - 30 - i * 45;
+                const x = 520 + dir * (370 + t * 50 + i * 10);
+                const y = 1110 - 20 - i * 40;
                 return <line key={`${dir}${i}`} x1={x} y1={y} x2={x + dir * 50} y2={y - 20 + i * 20} />;
               }))}
             </g>

@@ -1,0 +1,22 @@
+{
+  "_comment": "Texte LU par la voix off, par scène (id = timeline.ts). Écris les nombres/sigles comme ils se prononcent. Puis : npm run voice",
+  "voice": "fr_FR-siwis-medium",
+  "lines": {
+    "01-reve": "Il en rêvait.",
+    "02-prix": "Une montre à dix mille euros.",
+    "03-rien": "Mais il n'avait rien.",
+    "04-reparti": "Alors, il est reparti.",
+    "05-cfs": "Puis, il a découvert la C F S.",
+    "06-mrr": "Il a appris le M R R.",
+    "07-droits": "Des produits qu'il a le droit de revendre.",
+    "08-poste": "Il a posté. Chaque. Jour.",
+    "09-matin": "Et un matin...",
+    "10-vente": "Sa première vente.",
+    "11-autres": "Puis une autre. Et une autre.",
+    "12-fait": "Cette fois, il l'a fait.",
+    "13-change": "La C F S change.",
+    "14-site": "Nouveau site. Nouvelles fonctionnalités.",
+    "15-prix": "Aujourd'hui : vingt-neuf euros quatre-vingt-dix-neuf.",
+    "16-bio": "Lien en bio. Avant mardi, 20 heures."
+  }
+}

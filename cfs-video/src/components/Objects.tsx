@@ -190,8 +190,10 @@ export const Logo: React.FC<{cx: number; cy: number; width: number; scale?: numb
 
 /* ---------------- Effets sonores ---------------- */
 export type SfxName = 'ding' | 'whoosh' | 'boom' | 'tic';
+/** Volume global des bruitages (sous la voix off). */
+export const SFX_VOLUME = 0.55;
 export const Sfx: React.FC<{at: number; name: SfxName; volume?: number}> = ({at, name, volume = 1}) => (
   <Sequence from={Math.max(0, Math.round(at))} durationInFrames={30} layout="none">
-    <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} />
+    <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume * SFX_VOLUME} />
   </Sequence>
 );
