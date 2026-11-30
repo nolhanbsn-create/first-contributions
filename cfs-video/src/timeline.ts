@@ -63,7 +63,7 @@ export const SCENES: SceneDef[] = [
   {id: '15-prix', seconds: 3, text: "Aujourd'hui : *29,99 €*", Component: Scene15Price},
   {id: '15b-toi', seconds: 3, text: 'Et toi, pourquoi *attendre* ?', Component: Scene15bWait},
   {id: '15c-opportunite', seconds: 3, text: "L'opportunité est *juste devant toi*", Component: Scene15cOpportunity},
-  {id: '16-bio', seconds: 3.5, text: 'Lien en *bio*', Component: Scene16Bio},
+  {id: '16-bio', seconds: 4.5, text: 'Lien en *bio*', Component: Scene16Bio},
 ];
 
 export const sceneFrames = (s: SceneDef) => Math.round(s.seconds * FPS);

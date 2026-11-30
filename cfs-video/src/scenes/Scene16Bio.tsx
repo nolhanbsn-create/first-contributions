@@ -8,6 +8,7 @@ import {Logo, Sfx, Sparkles} from '../components/Objects';
 import {mixPose, POINT_UP, STAND, StickFigure} from '../components/StickFigure';
 import {SceneLayout, SceneProps} from './SceneLayout';
 
+export const INSTA = 'sur Insta *@nlhn.cfs*';
 export const SUBTITLE = 'Avant mardi 20h';
 
 export const Scene16Bio: React.FC<SceneProps> = ({text}) => {
@@ -27,7 +28,8 @@ export const Scene16Bio: React.FC<SceneProps> = ({text}) => {
         <StickFigure x={540} ground={1620} scale={1.15} pose={pose} lift={bob > 0 ? bob : 0} />
       </Stage>
       <Logo cx={540} cy={900} width={360} scale={logo} glow={1.3 * pulse} />
-      <KineticText text={SUBTITLE} top={410} fontSize={60} delay={14} color="#E6E6E6" />
+      <KineticText text={INSTA} top={395} fontSize={60} delay={10} color="#E6E6E6" />
+      <KineticText text={SUBTITLE} top={495} fontSize={46} delay={24} color="#BDBDBD" />
       <Sfx at={4} name="whoosh" />
       <Sfx at={14} name="tic" volume={0.6} />
     </SceneLayout>
