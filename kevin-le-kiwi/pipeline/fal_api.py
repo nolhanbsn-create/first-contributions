@@ -40,10 +40,27 @@ def upload(path):
     cache = state.setdefault("uploads", {})
     if digest in cache:
         return cache[digest]
-    url = _client().upload_file(full)
+    try:
+        url = _client().upload_file(full)
+    except Exception as exc:  # noqa: BLE001 — hôte d'upload inaccessible : envoi en ligne
+        if not full.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+            raise
+        print("    (upload impossible : %s → image envoyée en ligne)" % str(exc)[:80])
+        return _data_uri(full)
     cache[digest] = url
     utils.save_state(state)
     return url
+
+
+def _data_uri(full):
+    """Image → data URI JPEG haute qualité (plus légère qu'un PNG 2K)."""
+    import base64
+    import io
+    from PIL import Image
+    im = Image.open(full).convert("RGB")
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=93)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
 def call(endpoint, arguments, label):
