@@ -21,7 +21,7 @@ out_dir = ROOT / "public/voice"
 out_dir.mkdir(parents=True, exist_ok=True)
 
 START, TAIL = 0.05, 0.10          # démarre 0,05 s après la coupe, finit 0,1 s avant la suivante
-MIN_RATE, MAX_RATE = 5, 45        # vitesse autorisée : +5 % à +45 %
+MIN_RATE, MAX_RATE = 0, 22        # vitesse autorisée : +0 % à +22 % (au-delà, ça sonne « IA »)
 
 async def synth(text, rate, dst):
     with tempfile.TemporaryDirectory() as td:
@@ -30,7 +30,10 @@ async def synth(text, rate, dst):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-af",
                         "silenceremove=start_periods=1:start_threshold=-50dB:stop_periods=-1:stop_duration=0.15:stop_silence=0.12:stop_threshold=-42dB,"
                         "areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
-                        "acompressor=threshold=-20dB:ratio=2.5:attack=5:release=60,loudnorm=I=-14:TP=-1.5",
+                        # son « micro de créateur » : chaleur, sifflantes adoucies, légère pièce, compression douce
+                        "equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=1.5,equalizer=f=7500:t=q:w=2:g=-3,"
+                        "aecho=0.85:0.5:23|37:0.10|0.06,"
+                        "acompressor=threshold=-22dB:ratio=2:attack=8:release=120,loudnorm=I=-14:TP=-1.5",
                         "-ar", "44100", "-ac", "1", str(dst)], check=True)
     with wave.open(str(dst)) as w:
         return w.getnframes() / w.getframerate()
@@ -39,7 +42,7 @@ async def main():
     for sid, text in cfg["lines"].items():
         target = durations[sid] - START - TAIL
         dst = out_dir / f"{sid}.wav"
-        rate = 15
+        rate = 10
         dur = await synth(text, rate, dst)
         for _ in range(3):
             if target - 0.25 <= dur <= target:

@@ -40,7 +40,7 @@ export const SCENES: SceneDef[] = [
   {id: '02-prix', seconds: 3, text: 'Une montre à *10 000 €*', Component: Scene02Price},
   {id: '03-rien', seconds: 3, text: "Mais il n'avait *rien*", Component: Scene03Empty},
   {id: '04-reparti', seconds: 2, text: 'Alors il est *reparti*', Component: Scene04Leave},
-  {id: '04b-essaye', seconds: 3, text: 'Il a tout *essayé*', Component: Scene04bTried},
+  {id: '04b-essaye', seconds: 3.3, text: 'Il a tout *essayé*', Component: Scene04bTried},
   {id: '04c-echec', seconds: 2.5, text: 'Rien ne *marchait*', Component: Scene04cFail},
   // PARTIE 2 – LE DÉCLIC
   {id: '05-cfs', seconds: 3, text: 'Puis il a découvert la *CFS*', Component: Scene05Discover},
@@ -60,7 +60,7 @@ export const SCENES: SceneDef[] = [
   // PARTIE 4 – L'OFFRE
   {id: '13-change', seconds: 3, text: 'La CFS *change*', Component: Scene13Change},
   {id: '14-site', seconds: 2.5, text: 'Nouveau *site.* Nouvelles fonctionnalités.', Component: Scene14NewSite},
-  {id: '15-prix', seconds: 3, text: "Aujourd'hui : *29,99 €*", Component: Scene15Price},
+  {id: '15-prix', seconds: 3.5, text: "Aujourd'hui : *29,99 €*", Component: Scene15Price},
   {id: '15b-toi', seconds: 3, text: 'Et toi, pourquoi *attendre* ?', Component: Scene15bWait},
   {id: '15c-opportunite', seconds: 3, text: "L'opportunité est *juste devant toi*", Component: Scene15cOpportunity},
   {id: '16-bio', seconds: 4.5, text: 'Lien en *bio*', Component: Scene16Bio},
