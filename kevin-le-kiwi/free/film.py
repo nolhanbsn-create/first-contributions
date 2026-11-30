@@ -34,7 +34,7 @@ VOICE_DIR = os.path.join(HERE, "voices")
 SPEECH_OVERRIDE = {
     "06": [(0.25, "Salut tout le monde, aujourd'hui je… euh…"), (3.05, "Ha ha."), (4.05, "Bon. Salut tout le monde !")],
 }
-SPEECH_START = 0.35
+SPEECH_START = 0.15
 
 
 # =================================================================== VOIX (Piper)
@@ -52,7 +52,7 @@ def ensure_voice():
 def _piper(text_, out, length_scale):
     model = ensure_voice()
     res = subprocess.run([sys.executable, "-m", "piper", "-m", model, "-f", out, "--length-scale", "%.3f" % length_scale,
-                          "--sentence-silence", "0.25"], input=text_.encode("utf-8"), capture_output=True)
+                          "--sentence-silence", "0.12"], input=text_.encode("utf-8"), capture_output=True)
     if res.returncode != 0:
         raise RuntimeError(res.stderr.decode(errors="ignore")[-1500:])
     return _load(out)
@@ -76,7 +76,7 @@ def make_voice(shot, work):
         segs = [(SPEECH_START, shot["line"])]
     track = np.zeros(int(D * SR), np.float32)
     for i, (start, line) in enumerate(segs):
-        end_limit = segs[i + 1][0] - 0.1 if i + 1 < len(segs) else D - 0.3
+        end_limit = segs[i + 1][0] - 0.1 if i + 1 < len(segs) else D - 0.12
         room = end_limit - start
         out = os.path.join(work, "voice_%s_%d.wav" % (shot["id"], i))
         ls = 1.0
