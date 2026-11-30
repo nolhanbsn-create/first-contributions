@@ -51,3 +51,17 @@ Tout se règle dans **`config.py`** : prompts, répliques, durées, modèles, pr
    - la musique `music/music.mp3` est optionnelle : -18 dB sous les voix, coupée au plan 11, relancée fort au « ding » ;
    - le son final est normalisé à -14 LUFS en 2 passes.
 7. **Exports** : `out/kevin-le-kiwi-ep1.mp4` et `out/kevin-le-kiwi-ep1-clean.mp4` (la même version sans texte).
+
+## Version 100 % gratuite (animation 2D)
+
+Aucun appel payant : Kévin, sa chambre, le téléphone et le MacBook sont dessinés en code (skia). La voix française vient d'un modèle open source, Piper (`fr_FR-tom-medium`), qui tourne en local sans carte graphique.
+
+```bash
+pip install -r requirements.txt skia-python piper-tts
+python free_film.py            # rend les 14 prises dans clips/, puis monte out/*.mp4 et check/
+python free_film.py --plan 8   # refaire un seul plan (demande avant de remplacer)
+```
+
+- Les scènes sont dans `free/film.py`, une fonction par plan (`p01` … `p13b`). Le dessin est dans `free/draw.py`.
+- Les répliques, les durées, les textes à l'écran, le montage et le son restent réglés dans `config.py`.
+- Les clips ont le même nom que ceux de la version IA (`clips/plan_XX.mp4`). Tu peux donc remplacer un plan dessiné par un plan IA avec `python generate.py --plan N`, puis relancer `python generate.py --step edit`.

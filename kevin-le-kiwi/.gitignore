@@ -13,3 +13,7 @@ check/
 logs/
 state.json
 __pycache__/
+
+# Version gratuite
+free/voices/
+__pycache__/
