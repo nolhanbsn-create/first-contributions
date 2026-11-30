@@ -33,7 +33,7 @@ export const Scene15Price: React.FC<SceneProps> = ({text}) => {
         <g transform={`translate(${sh.x} ${sh.y})`}>
           {/* ancien prix 29,99 € */}
           <g transform={`translate(520 ${py}) scale(${priceIn * ps})`} opacity={1 - 0.35 * moveUp}>
-            <text x={0} y={60} textAnchor="middle" fontFamily={FONT_SANS} fontWeight={900} fontSize={190} fill={C.yellow} filter="url(#glowYellow)" opacity={shine + 0.25 * (1 - moveUp)}>
+            <text x={0} y={60} textAnchor="middle" fontFamily={FONT_SANS} fontWeight={900} fontSize={170} fill={C.yellow} filter="url(#glowYellow)" opacity={shine + 0.25 * (1 - moveUp)}>
               29,99 €
             </text>
             {strike > 0 && (

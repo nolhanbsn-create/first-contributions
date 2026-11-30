@@ -80,4 +80,4 @@ export const WebsiteSvg: React.FC<{build: number[]; lit?: number[]}> = ({build, 
 
 /** Logo HTML du header (à placer hors du <svg>). */
 export const WebsiteLogo: React.FC<{build: number}> = ({build}) =>
-  build > 0 ? <Logo cx={240} cy={870} width={150} scale={build} opacity={Math.min(1, build * 1.5)} glow={0.6} /> : null;
+  build > 0 ? <Logo cx={185} cy={870} width={68} scale={build} opacity={Math.min(1, build * 1.5)} glow={0.6} /> : null;

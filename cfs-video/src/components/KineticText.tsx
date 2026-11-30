@@ -23,10 +23,10 @@ const parse = (s: string): Token[] => {
 
 const autoSize = (s: string) => {
   const n = s.replace(/\*/g, '').length;
-  if (n <= 14) return 112;
-  if (n <= 20) return 98;
-  if (n <= 28) return 86;
-  return 70;
+  if (n <= 14) return 106;
+  if (n <= 20) return 90;
+  if (n <= 28) return 80;
+  return 68;
 };
 
 export const KineticText: React.FC<{

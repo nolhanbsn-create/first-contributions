@@ -31,7 +31,7 @@ export const Scene16Bio: React.FC<SceneProps> = ({text}) => {
           {DISCLAIMER}
         </text>
       </Stage>
-      <Logo cx={540} cy={930} width={440} scale={logo} glow={1.3 * pulse} />
+      <Logo cx={540} cy={900} width={360} scale={logo} glow={1.3 * pulse} />
       <KineticText text={SUBTITLE} top={410} fontSize={60} delay={14} color="#E6E6E6" />
       <Sfx at={4} name="whoosh" />
       <Sfx at={14} name="tic" volume={0.6} />

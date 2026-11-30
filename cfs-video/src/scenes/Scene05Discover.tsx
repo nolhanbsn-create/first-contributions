@@ -35,7 +35,7 @@ export const Scene05Discover: React.FC<SceneProps> = ({text}) => {
           pose={{...STAND, lSh: -14 - 18 * lookUp, rSh: 14 + 18 * lookUp}}
         />
       </Stage>
-      <Logo cx={520} cy={860} width={360} scale={f < 10 ? 0.9 : 0.6 + 0.4 * on} opacity={f < 10 ? flicker : 1} glow={f < 10 ? 0.2 : 1.2 * pulse} />
+      <Logo cx={520} cy={850} width={320} scale={f < 10 ? 0.9 : 0.6 + 0.4 * on} opacity={f < 10 ? flicker : 1} glow={f < 10 ? 0.2 : 1.2 * pulse} />
       <AbsoluteFill style={{background: C.yellow, opacity: flash * 0.85}} />
       <Sfx at={0} name="whoosh" />
       <Sfx at={10} name="ding" volume={0.35} />

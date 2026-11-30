@@ -2,7 +2,7 @@
 // (alpha calculé à partir du canal le plus faible : blanc ≈ 255, doré ≈ 40-80).
 // Résultat : public/cfs-logo-transparent.png (lettres blanches, recadré).
 import sharp from 'sharp';
-const LOW = 150, HIGH = 225; // seuils de transition (à ajuster si besoin)
+const LOW = 170, HIGH = 225; // seuils de transition (à ajuster si besoin)
 const {data, info} = await sharp('cfs-logo.png').ensureAlpha().raw().toBuffer({resolveWithObject: true});
 const out = Buffer.alloc(info.width * info.height * 4);
 for (let i = 0; i < info.width * info.height; i++) {
