@@ -1,0 +1,15 @@
+# Secrets
+.env
+# Médias générés (lourds / payants : garde-les en local)
+ref/
+keyframes/
+clips/
+voice/
+sfx/
+music/
+work/
+out/
+check/
+logs/
+state.json
+__pycache__/

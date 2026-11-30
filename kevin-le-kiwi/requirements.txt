@@ -1,0 +1,4 @@
+fal-client>=0.5
+python-dotenv>=1.0
+numpy>=1.24
+Pillow>=10.0
